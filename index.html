@@ -3801,15 +3801,14 @@ body.dark,body.dark[data-palette="lapis"],body.dark[data-palette="clay"]{--ds-ac
 }
 
 
-/* Latest talks — lighter neutral surface and compact session badges. */
+/* Latest talks — lighter neutral surface and refined controls, dates, and spacing. */
 #content .latest-reel{
   border-color:color-mix(in srgb,var(--line) 72%,var(--gold) 28%);
   background:linear-gradient(180deg,var(--surface) 0%,color-mix(in srgb,var(--surface) 95%,var(--gold) 5%) 100%);
   box-shadow:0 10px 28px rgba(38,60,54,.08),inset 0 1px 0 rgba(255,255,255,.78);
 }
 #content .latest-reel:before{
-  border-color:rgba(196,154,85,.15);
-  box-shadow:0 0 0 17px rgba(196,154,85,.035),0 0 0 37px rgba(196,154,85,.022);
+  display:none!important;
 }
 #content .latest-reel:after{
   border-color:color-mix(in srgb,var(--line) 68%,var(--gold) 32%);
@@ -3821,6 +3820,46 @@ body.dark,body.dark[data-palette="lapis"],body.dark[data-palette="clay"]{--ds-ac
   color:var(--ink);
   text-shadow:none;
 }
+#content .latest-reel-all{
+  margin-inline-start:2px;
+  padding:6px 9px 6px 12px;
+  border:1px solid color-mix(in srgb,var(--gold) 48%,var(--line));
+  border-radius:11px;
+  background:linear-gradient(145deg,var(--surface) 0%,color-mix(in srgb,var(--gold) 12%,var(--surface)) 100%);
+  box-shadow:0 3px 10px rgba(38,60,54,.08),inset 0 1px 0 rgba(255,255,255,.8);
+  color:var(--primary-dark);
+  font-size:11.5px;
+  font-weight:850;
+  gap:8px;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+#content .latest-reel-all span{
+  display:grid;
+  place-items:center;
+  width:25px;
+  height:25px;
+  border:1px solid color-mix(in srgb,var(--primary) 12%,var(--line));
+  border-radius:8px;
+  background:var(--primary-soft);
+  color:var(--primary-dark);
+  font-size:15px;
+  line-height:1;
+  transition:transform .18s ease,background .18s ease,color .18s ease;
+}
+#content .latest-reel-all:hover{
+  transform:translateY(-1px);
+  border-color:color-mix(in srgb,var(--gold) 75%,var(--line));
+  box-shadow:0 6px 14px rgba(38,60,54,.12),inset 0 1px 0 rgba(255,255,255,.85);
+}
+#content .latest-reel-all:hover span{
+  transform:translateX(-2px);
+  background:var(--primary);
+  color:var(--white);
+}
+#content .latest-reel-all:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:3px;
+}
 #content .latest-reel-track{
   scrollbar-color:rgba(196,154,85,.52) transparent;
 }
@@ -3831,6 +3870,7 @@ body.dark,body.dark[data-palette="lapis"],body.dark[data-palette="clay"]{--ds-ac
   background:rgba(196,154,85,.56);
 }
 #content .latest-reel-card{
+  height:342px;
   border-color:var(--line);
   box-shadow:0 7px 18px rgba(38,60,54,.085),inset 0 1px 0 rgba(255,255,255,.48);
 }
@@ -3838,37 +3878,140 @@ body.dark,body.dark[data-palette="lapis"],body.dark[data-palette="clay"]{--ds-ac
   border-color:rgba(196,154,85,.72);
   box-shadow:0 12px 24px rgba(38,60,54,.13),0 0 0 1px rgba(196,154,85,.10);
 }
-#content .latest-reel-number,
-#content .latest-reel-duration{
-  padding:3px 7px;
-  border:1px solid rgba(196,154,85,.46);
-  border-radius:999px;
-  background:color-mix(in srgb,var(--surface) 90%,var(--gold) 10%);
-  box-shadow:0 2px 7px rgba(38,60,54,.13);
-  color:var(--ink);
-  text-shadow:none;
-  backdrop-filter:blur(5px);
-  line-height:1.3;
+#content .latest-reel-meta{
+  gap:5px;
+  padding:12px 12px 11px;
 }
-#content .latest-reel-number{
-  top:10px;
-  right:10px;
-  font-size:8.5px;
+#content .latest-reel-meta h3{
+  flex:0 0 auto;
+  min-height:0;
+}
+#content .latest-reel-date{
+  display:flex;
+  align-items:center;
+  align-self:flex-start;
+  gap:5px;
+  max-width:100%;
+  padding:3px 7px;
+  border:1px solid color-mix(in srgb,var(--primary) 10%,var(--line));
+  border-radius:7px;
+  background:color-mix(in srgb,var(--primary-soft) 64%,var(--surface) 36%);
+  color:var(--muted);
+  font-size:8.8px;
+  font-weight:700;
+  line-height:1.5;
+  white-space:nowrap;
+}
+#content .latest-reel-date-icon{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:13px;
+  height:13px;
+  color:var(--primary);
+  flex:0 0 auto;
+}
+#content .latest-reel-date-label{
+  color:var(--muted);
+  flex:0 0 auto;
+}
+#content .latest-reel-date-value{
+  color:var(--primary-dark);
+  font-weight:850;
+  direction:ltr;
+  unicode-bidi:isolate;
+  font-variant-numeric:tabular-nums;
+}
+#content .latest-reel-open{
+  flex:0 0 auto;
+  margin-top:auto;
+  padding-top:8px;
+  border-top:1px solid color-mix(in srgb,var(--line) 72%,var(--gold) 28%);
+  color:var(--primary-dark);
+  font-size:10.5px;
   font-weight:800;
 }
-#content .latest-reel-duration{
-  left:10px;
-  bottom:10px;
-  font-size:9px;
-  font-weight:750;
+#content .latest-reel-open span{
+  display:grid;
+  place-items:center;
+  width:27px;
+  height:26px;
+  border:1px solid rgba(196,154,85,.48);
+  border-radius:8px;
+  background:linear-gradient(145deg,var(--primary) 0%,var(--primary-dark) 100%);
+  box-shadow:0 3px 8px rgba(24,63,55,.16);
+  color:#fffdf8;
+  font-size:14px;
+  line-height:1;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+#content .latest-reel-card:hover .latest-reel-open span{
+  transform:translateX(-2px);
+  box-shadow:0 4px 10px rgba(24,63,55,.22);
 }
 @container (max-width:650px){
-  #content .latest-reel-number,
-  #content .latest-reel-duration{
-    padding:2px 6px;
+  #content .latest-reel{
+    padding:14px 12px 12px;
   }
-  #content .latest-reel-number{font-size:7.5px;}
-  #content .latest-reel-duration{font-size:8px;}
+  #content .latest-reel-all{
+    padding:4px 6px 4px 9px;
+    gap:5px;
+    font-size:9.5px;
+  }
+  #content .latest-reel-all span{
+    width:22px;
+    height:22px;
+    border-radius:7px;
+    font-size:13px;
+  }
+  #content .latest-reel-card{
+    flex-basis:146px;
+    height:310px;
+  }
+  #content .latest-reel-meta{
+    gap:4px;
+    padding:10px 10px 9px;
+  }
+  #content .latest-reel-meta small.latest-reel-album-title{
+    padding:3px 7px;
+    font-size:9px;
+  }
+  #content .latest-reel-meta h3{
+    font-size:11.5px;
+    line-height:1.62;
+  }
+  #content .latest-reel-date{
+    gap:4px;
+    padding:2px 6px;
+    font-size:8px;
+  }
+  #content .latest-reel-open{
+    padding-top:7px;
+    font-size:9.5px;
+  }
+  #content .latest-reel-open span{
+    width:24px;
+    height:24px;
+    border-radius:7px;
+    font-size:13px;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  #content .latest-reel-all,
+  #content .latest-reel-all span,
+  #content .latest-reel-card,
+  #content .latest-reel-photo,
+  #content .latest-reel-open span{
+    transition:none!important;
+  }
+  #content .latest-reel-all:hover,
+  #content .latest-reel-card:hover{
+    transform:none!important;
+  }
+  #content .latest-reel-all:hover span,
+  #content .latest-reel-card:hover .latest-reel-open span{
+    transform:none!important;
+  }
 }
 
 </style>
@@ -4022,7 +4165,12 @@ function packs(){
 }
 function latestShowcase(){
  const nums=['۰۱','۰۲','۰۳','۰۴','۰۵','۰۶','۰۷','۰۸','۰۹','۱۰'];
- const items=sessionPreviewTracks.slice(0,10).map(x=>[x.title,String(x.id),sessionPersian(x.duration.replace(/^00:/,""))]);
+ const items=sessionPreviewTracks.slice(0,10).map(x=>[
+  x.title,
+  String(x.id),
+  sessionPersian(x.duration.replace(/^00:/,"")),
+  sessionPersian(x.date||"")
+ ]);
  return `<section class="latest-reel" aria-labelledby="latest-reel-title">
   <div class="latest-reel-head">
    <div class="latest-reel-heading"><h2 id="latest-reel-title">جدیدترین سخنرانی‌ها</h2></div>
@@ -4031,7 +4179,7 @@ function latestShowcase(){
   <div class="latest-reel-track" role="list" aria-label="جلسات سخنرانی">
    ${items.map((item,i)=>`<a class="latest-reel-card latest-reel-color-${(i%5)+1}" role="listitem" href="#session" onclick="sessionSelect(${i});return false" aria-label="مشاهده ${es(item[0])}">
     <div class="latest-reel-cover has-real-image"><span class="latest-reel-art" aria-hidden="true">♫</span><img class="latest-reel-photo" src="${es(albumCoverUrl('116'))}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="latest-reel-number">جلسه ${nums[i]}</span><span class="latest-reel-duration">${es(item[2])}</span></div>
-    <div class="latest-reel-meta"><small class="latest-reel-album-title">از حیوانیت تا حیات</small><h3>${es(item[0].split(':').slice(1).join(':').trim()||item[0])}</h3><span class="latest-reel-open"><b>مشاهده جلسه</b><span aria-hidden="true">←</span></span></div>
+    <div class="latest-reel-meta"><small class="latest-reel-album-title">از حیوانیت تا حیات</small><h3>${es(item[0].split(':').slice(1).join(':').trim()||item[0])}</h3><small class="latest-reel-date" aria-label="تاریخ جلسه ${es(item[3])}"><span class="latest-reel-date-icon" aria-hidden="true">${sessionIcon("calendar",12)}</span><span class="latest-reel-date-label">تاریخ جلسه</span><span class="latest-reel-date-value">${es(item[3])}</span></small><span class="latest-reel-open"><b>مشاهده جلسه</b><span aria-hidden="true">←</span></span></div>
    </a>`).join('')}
   </div>
  </section>`;
