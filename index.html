@@ -3493,27 +3493,6 @@ body.dark,body.dark[data-palette="lapis"],body.dark[data-palette="clay"]{--ds-ac
 .mode-current .quick-rail{display:none!important}.current-quick-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.current-quick-links>*{flex:1;min-width:125px;text-align:center;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font-weight:700}.current-public-rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,calc((100% - 60px)/6));gap:12px;overflow:auto;scroll-snap-type:x proximity;padding:3px 1px 10px}.current-public-card{scroll-snap-align:start}.current-public-card .library-album-copy small{display:block;color:var(--muted)}.current-public-media{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));overflow:visible}@container(max-width:650px){.current-public-rail{grid-auto-columns:calc((100% - 20px)/2.2);gap:8px}.current-public-media{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .current-tag-links{display:flex;flex-wrap:wrap;gap:7px}.current-tag-links a{padding:5px 9px;border:1px solid var(--line);border-radius:8px;background:var(--primary-soft);color:var(--primary);font-size:12px}
-
-/* Latest talks reel — refined header, navigation and audio identity. */
-#content .latest-reel-heading{flex-wrap:wrap}
-#content .latest-reel-count{display:inline-flex;align-items:center;justify-content:center;min-height:27px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--primary-soft);color:var(--primary-dark);font-size:10px;font-weight:800;white-space:nowrap}
-#content .latest-reel-nav{display:flex;align-items:center;gap:6px}
-#content .latest-reel-nav-btn{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--primary-dark);font-size:21px;line-height:1;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
-#content .latest-reel-nav-btn:hover{border-color:var(--primary);background:var(--primary-soft);transform:translateY(-1px)}
-#content .latest-reel-nav-btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-#content .latest-reel-photo{transition:transform .35s ease}
-#content .latest-reel-card:hover .latest-reel-photo,#content .latest-reel-card:focus-visible .latest-reel-photo{transform:scale(1.045)}
-#content .latest-reel-waves{z-index:3;right:12px;bottom:10px;height:25px;padding:0 8px;border:1px solid #ffffff38;border-radius:999px;background:#17332bbd;opacity:.94}
-@container (max-width:650px){
- #content .latest-reel-count{min-height:24px;padding:2px 8px;font-size:9px}
- #content .latest-reel-nav{display:none}
-}
-@media (prefers-reduced-motion:reduce){
- #content .latest-reel-photo{transition:none}
- #content .latest-reel-card:hover .latest-reel-photo,#content .latest-reel-card:focus-visible .latest-reel-photo{transform:none}
- #content .latest-reel-nav-btn{transition:none}
-}
-
 </style>
 </head>
 <body data-palette="olive">
@@ -3663,42 +3642,17 @@ function packs(){
    </button>`).join('')}
  </div>`;
 }
-function latestReelMove(direction){
- const track=byId("latest-reel-track");
- if(!track)return;
- const cards=[...track.querySelectorAll(".latest-reel-card")];
- if(!cards.length)return;
- const bounds=track.getBoundingClientRect();
- let current=0,best=Infinity;
- cards.forEach((card,index)=>{
-  const rect=card.getBoundingClientRect();
-  if(rect.right>bounds.left&&rect.left<bounds.right){
-   const distance=Math.abs(rect.right-bounds.right);
-   if(distance<best){best=distance;current=index;}
-  }
- });
- const target=Math.max(0,Math.min(cards.length-1,current+(Number(direction)<0?-1:1)));
- const reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- cards[target].scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"nearest",inline:"start"});
-}
-
 function latestShowcase(){
  const nums=['۰۱','۰۲','۰۳','۰۴','۰۵','۰۶','۰۷','۰۸','۰۹','۱۰'];
  const items=sessionPreviewTracks.slice(0,10).map(x=>[x.title,String(x.id),sessionPersian(x.duration.replace(/^00:/,""))]);
  return `<section class="latest-reel" aria-labelledby="latest-reel-title">
   <div class="latest-reel-head">
-   <div class="latest-reel-heading"><h2 id="latest-reel-title">جدیدترین سخنرانی‌ها</h2><span class="latest-reel-count">${sessionPersian(String(items.length))} جلسه</span></div>
-   <div class="latest-reel-actions">
-    <div class="latest-reel-nav" role="group" aria-label="پیمایش فهرست سخنرانی‌ها">
-     <button type="button" class="latest-reel-nav-btn" onclick="latestReelMove(-1)" aria-label="حرکت به ابتدای فهرست" title="ابتدای فهرست">→</button>
-     <button type="button" class="latest-reel-nav-btn" onclick="latestReelMove(1)" aria-label="حرکت به انتهای فهرست" title="انتهای فهرست">←</button>
-    </div>
-    <button type="button" class="latest-reel-all" onclick="go('albums')">مشاهده همه <span aria-hidden="true">←</span></button>
-   </div>
+   <div class="latest-reel-heading"><h2 id="latest-reel-title">جدیدترین سخنرانی‌ها</h2></div>
+   <div class="latest-reel-actions"><button type="button" class="latest-reel-all" onclick="go('albums')">مشاهده همه <span aria-hidden="true">←</span></button></div>
   </div>
-  <div class="latest-reel-track" id="latest-reel-track" role="list" aria-label="جلسات سخنرانی">
+  <div class="latest-reel-track" role="list" aria-label="جلسات سخنرانی">
    ${items.map((item,i)=>`<a class="latest-reel-card latest-reel-color-${(i%5)+1}" role="listitem" href="#session" onclick="sessionSelect(${i});return false" aria-label="مشاهده ${es(item[0])}">
-    <div class="latest-reel-cover has-real-image"><span class="latest-reel-art" aria-hidden="true">♫</span><img class="latest-reel-photo" src="${es(albumCoverUrl('116'))}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="latest-reel-waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="latest-reel-number">جلسه ${nums[i]}</span><span class="latest-reel-duration">${es(item[2])}</span></div>
+    <div class="latest-reel-cover has-real-image"><span class="latest-reel-art" aria-hidden="true">♫</span><img class="latest-reel-photo" src="${es(albumCoverUrl('116'))}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="latest-reel-number">جلسه ${nums[i]}</span><span class="latest-reel-duration">${es(item[2])}</span></div>
     <div class="latest-reel-meta"><small class="latest-reel-album-title">از حیوانیت تا حیات</small><h3>${es(item[0].split(':').slice(1).join(':').trim()||item[0])}</h3><span class="latest-reel-open"><b>مشاهده جلسه</b><span aria-hidden="true">←</span></span></div>
    </a>`).join('')}
   </div>
