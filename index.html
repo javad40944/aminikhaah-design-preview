@@ -3800,6 +3800,77 @@ body.dark,body.dark[data-palette="lapis"],body.dark[data-palette="clay"]{--ds-ac
   }
 }
 
+
+/* Latest talks — lighter neutral surface and compact session badges. */
+#content .latest-reel{
+  border-color:color-mix(in srgb,var(--line) 72%,var(--gold) 28%);
+  background:linear-gradient(180deg,var(--surface) 0%,color-mix(in srgb,var(--surface) 95%,var(--gold) 5%) 100%);
+  box-shadow:0 10px 28px rgba(38,60,54,.08),inset 0 1px 0 rgba(255,255,255,.78);
+}
+#content .latest-reel:before{
+  border-color:rgba(196,154,85,.15);
+  box-shadow:0 0 0 17px rgba(196,154,85,.035),0 0 0 37px rgba(196,154,85,.022);
+}
+#content .latest-reel:after{
+  border-color:color-mix(in srgb,var(--line) 68%,var(--gold) 32%);
+}
+#content .latest-reel-head{
+  border-bottom-color:color-mix(in srgb,var(--line) 68%,var(--gold) 32%);
+}
+#content .latest-reel-heading h2{
+  color:var(--ink);
+  text-shadow:none;
+}
+#content .latest-reel-track{
+  scrollbar-color:rgba(196,154,85,.52) transparent;
+}
+#content .latest-reel-track::-webkit-scrollbar-track{
+  background:rgba(38,60,54,.055);
+}
+#content .latest-reel-track::-webkit-scrollbar-thumb{
+  background:rgba(196,154,85,.56);
+}
+#content .latest-reel-card{
+  border-color:var(--line);
+  box-shadow:0 7px 18px rgba(38,60,54,.085),inset 0 1px 0 rgba(255,255,255,.48);
+}
+#content .latest-reel-card:hover{
+  border-color:rgba(196,154,85,.72);
+  box-shadow:0 12px 24px rgba(38,60,54,.13),0 0 0 1px rgba(196,154,85,.10);
+}
+#content .latest-reel-number,
+#content .latest-reel-duration{
+  padding:3px 7px;
+  border:1px solid rgba(196,154,85,.46);
+  border-radius:999px;
+  background:color-mix(in srgb,var(--surface) 90%,var(--gold) 10%);
+  box-shadow:0 2px 7px rgba(38,60,54,.13);
+  color:var(--ink);
+  text-shadow:none;
+  backdrop-filter:blur(5px);
+  line-height:1.3;
+}
+#content .latest-reel-number{
+  top:10px;
+  right:10px;
+  font-size:8.5px;
+  font-weight:800;
+}
+#content .latest-reel-duration{
+  left:10px;
+  bottom:10px;
+  font-size:9px;
+  font-weight:750;
+}
+@container (max-width:650px){
+  #content .latest-reel-number,
+  #content .latest-reel-duration{
+    padding:2px 6px;
+  }
+  #content .latest-reel-number{font-size:7.5px;}
+  #content .latest-reel-duration{font-size:8px;}
+}
+
 </style>
 </head>
 <body data-palette="olive">
